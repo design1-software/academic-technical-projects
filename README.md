@@ -1,88 +1,48 @@
-# Built With Purpose — Academic & Technical Projects
+# BuiltWithPurpose.dev
 
-Live site: [builtwithpurpose.dev](https://builtwithpurpose.dev)
-Author: **Julius L. Moore** · WGU Software Engineering · Nurse → Engineer
+Source for [builtwithpurpose.dev](https://builtwithpurpose.dev), the professional portfolio of **Julius L. Moore**: U.S. Army veteran, licensed practical nurse, former GS-11 federal supervisor and WGU B.S. Information Technology student.
 
----
+The site is an expanded version of my résumé. A recruiter who reads the two-page résumé can come here for the evidence behind it: project case studies, documented troubleshooting, and the full career history.
 
-## What this repo is
-
-This is the source for my public portfolio — the landing page where I consolidate the three disciplines I'm deliberately building skills in: **software engineering**, **networking & infrastructure**, and **data engineering**.
-
-Rather than a resume bullet list, the site is structured around *artifacts*:
-
-- a live, enterprise-style **home lab network** I built and run (Cisco C1111-4PWB, 7 VLANs, 4 ACLs, dual managed switch trunks, Pi-hole, UniFi)
-- **troubleshooting labs** — real incidents on real hardware, documented step-by-step and mapped to CCNA exam topics
-- links out to three production repos covering networking, IoT/data, and a multi-service content automation system
-
-The intent is simple: show, don't tell. Every stat on the page points to something that actually runs.
-
----
-
-## Repository contents
+## Structure
 
 ```
 .
-├── index.html          # Portfolio landing page (hero, about, network, labs, projects)
-├── architecture.html   # Capstone system architecture — 78K-line AI content platform
-├── lab-001.html        # Apple TV connectivity failure after ISP bridge mode cutover
-└── lab-002.html        # Tailscale DNS hijack & TCP socket corruption
+├── index.html                 # Home: hero, projects, about, skills, troubleshooting, experience, education, contact
+├── projects/                  # Case studies (problem → contribution → architecture → implementation →
+│   ├── pdgm-lookup.html       #   challenges → validation → status → lessons learned)
+│   ├── aria-chloe.html
+│   ├── home-network.html
+│   ├── mea.html               # Replaces the former architecture.html (301 redirect in _redirects)
+│   ├── closet-monitor.html
+│   ├── creators-lab.html
+│   └── study-suite.html
+├── lab-001.html               # Troubleshooting: devices offline after a bridge-mode cutover
+├── lab-002.html               # Troubleshooting: Tailscale DNS takeover and host TCP failure
+├── assets/css/site.css        # Shared design system (tokens, light/dark themes, components)
+├── assets/js/site.js          # Theme toggle, mobile menu, scroll reveal
+├── bg.webm / bg.mp4           # Ambient floating-sphere background (desktop); CSS orbs on mobile
+└── _redirects                 # Netlify redirects for retired URLs
 ```
 
-No build step. No framework. Plain HTML/CSS with vanilla JS for the dark/light theme toggle. Deployed on Netlify.
+No framework and no build step: hand-written HTML and CSS with a small amount of vanilla JavaScript. Netlify deploys from `main`.
 
----
+## Content rules
 
-## For recruiters — skills demonstrated in this repo
+- **Implemented and planned are labeled separately.** Every project shows a status marker (Live, In service, Previously deployed, In progress) and lists planned work separately.
+- **Workplace skills are separated from independent learning.**
+- **No internal infrastructure details.** No internal or VPN IP addresses, hostnames, SSIDs, access URLs or credentials appear on the public site.
+- **No sensitive personal or employer data.** No patient data, no trainee names, no home address or phone number.
+- **The résumé and the site match.** When the résumé changes, update the experience section here too.
 
-This site is a small piece of a larger portfolio, but even on its own it surfaces a specific set of skills:
-
-### Front-end fundamentals (no-framework mastery)
-- Hand-written semantic HTML5 and modern CSS (custom properties, `clamp()`, grid/flex, keyframe animations, `backdrop-filter`)
-- Theming system with CSS variables and a persisted light/dark toggle using `localStorage`
-- Responsive design with progressive breakpoints (768px / 480px)
-- Accessible patterns: `aria-label` on interactive controls, semantic nav/section structure, readable contrast in both themes
-- Deliberate choice to avoid a framework where one isn't needed — understanding the platform first
-
-### Technical writing & communication
-- The two lab pages are long-form technical writeups: problem statement → hypothesis → evidence → resolution, with CLI output, OSI-layer mapping, and CCNA exam topic tags
-- Written for two audiences simultaneously: a hiring manager skimming, and an engineer reading to verify the work
-- The index page leads with concrete numbers (78K+ LOC, 7 VLANs, 5,600+ sensor readings) rather than adjectives
-
-### Networking & infrastructure (documented, not claimed)
-- Cisco IOS configuration on a C1111-4PWB acting as sole router with a public IP (ISP gateway in bridge mode)
-- VLAN design across server / trusted / IoT / automation / household / guest / management segments
-- ACL policy enforcement between segments, trunking to managed PoE+ switches, UniFi SSID-to-VLAN mapping
-- Troubleshooting depth: NAT/PAT, TCP MSS, DNS resolution paths, DHCP vs static binding, VPN overlays
-
-### Cross-discipline project links
-- `git-init-home-lab` — the networking project this site documents
-- `closet-monitor` — ESP32 + BME280 → MQTT → Python → SQLite → Streamlit, with rolling z-score anomaly detection (IoT + data engineering)
-- `fb-content-system` — multi-repo content automation: MCP server, Remotion video rendering, multi-API orchestration, Railway deployment
-
-### Engineering habits
-- Git, GitHub, CI-less static deploy via Netlify
-- Every claim on the page is verifiable — live URLs, public repos, documented incidents
-- Learning in public: breaking things on purpose, writing up the resolution, and publishing the artifact
-
----
-
-## Why this project exists
-
-I'm a nurse pursuing a Software Engineering degree at Western Governors University. The degree is the floor, not the ceiling. The gap that gets you hired isn't "I studied networking" vs "I built a network" — it's the work you can point to. This repo is part of how I point to it.
-
-If you're a recruiter or engineering manager and want the longer conversation, the footer of the site has my LinkedIn and GitHub.
-
----
-
-## Running locally
+## Run locally
 
 ```bash
-git clone https://github.com/design1-software/academic-technical-projects.git
-cd academic-technical-projects
-open index.html   # or: python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
+
+Use a local server rather than opening the file directly: the pages use root-relative paths (`/assets/...`).
 
 ---
 
-© 2026 Julius L. Moore — Built with purpose.
+© 2026 Julius L. Moore

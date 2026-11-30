@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet Monitor · Case Study | BuiltWithPurpose</title>
+  <meta name="description" content="Case study: ESP32 and BME280 environmental sensors publishing over authenticated MQTT, with anomaly detection, alerting and Grafana dashboards.">
+  <link rel="canonical" href="https://builtwithpurpose.dev/projects/closet-monitor.html">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="/bg.webm" type="video/webm">
+      <source src="/bg.mp4" type="video/mp4">
+    </video>
+    <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
+  </div>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/">BuiltWithPurpose<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#troubleshooting">Troubleshooting</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Closet Monitor</div>
+        <span class="eyebrow">Case study · IoT monitoring &amp; data pipelines</span>
+        <h1>Closet Monitor</h1>
+        <p class="lede">Environmental monitoring for the equipment closets that hold my network and lab hardware. Small ESP32 sensors report temperature, humidity and pressure, and a data pipeline stores the readings, flags anomalies and sends alerts.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://github.com/design1-software/closet-monitor" rel="noopener">Source on GitHub ↗</a></div>
+        <div class="meta-grid">
+          <div><div class="k">Role</div><div class="v">Hardware, firmware &amp; pipeline</div></div>
+          <div><div class="k">Stack</div><div class="v">ESP32 · MQTT · Python · Grafana</div></div>
+          <div><div class="k">Started</div><div class="v">2026</div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status live">In service</span></div></div>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow">On this page</span>
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#architecture">Technical architecture</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#lessons">Lessons learned</a></li>
+          </ol>
+        </nav>
+        <article class="prose">
+          <section id="problem">
+            <h2><span class="n">01</span>The problem</h2>
+            <p>Network and server equipment in a closet can overheat without anyone noticing until something fails. I wanted continuous environmental data from those closets, alerts when something looks wrong, and history I could analyze.</p>
+          </section>
+
+          <section id="contribution">
+            <h2><span class="n">02</span>My contribution</h2>
+            <p>I assembled the sensor hardware, wrote the microcontroller firmware and the Python pipeline, designed a 3D-printed enclosure in OpenSCAD, and did the data analysis.</p>
+          </section>
+
+          <section id="architecture">
+            <h2><span class="n">03</span>Technical architecture</h2>
+            <div class="stack">
+              <div class="layer"><span class="k">Sensor</span><span class="v">ESP32 microcontroller + Bosch BME280 (temperature, humidity, pressure)</span></div>
+              <div class="layer"><span class="k">Transport</span><span class="v">MQTT to a Mosquitto broker with authentication and per-topic access control, on an isolated IoT VLAN</span></div>
+              <div class="layer"><span class="k">Ingest</span><span class="v">Python subscriber; originally SQLite storage, now a Prometheus exporter</span></div>
+              <div class="layer"><span class="k">Visualize</span><span class="v">Grafana dashboards across two closets (replaced the original Streamlit dashboard)</span></div>
+              <div class="layer"><span class="k">Alert</span><span class="v">Alert listener sending desktop and push notifications</span></div>
+            </div>
+          </section>
+
+          <section id="implementation">
+            <h2><span class="n">04</span>Implementation</h2>
+            <ul>
+              <li><strong>Least-privilege messaging:</strong> each sensor can publish only to its own topics, and the IoT network segment can reach only the broker.</li>
+              <li><strong>Anomaly detection:</strong> a rolling z-score on the rate of change flags sudden temperature or humidity shifts, and peak detection identifies HVAC cycles.</li>
+              <li><strong>Resilience:</strong> scheduled tasks and a watchdog restart the pipeline when it stops.</li>
+              <li><strong>Evolution:</strong> in September 2026 I replaced the original SQLite and Streamlit setup with a Prometheus and Grafana stack running in a container on the lab hypervisor.</li>
+            </ul>
+          </section>
+
+          <section id="challenges">
+            <h2><span class="n">05</span>Challenges</h2>
+            <ul>
+              <li><strong>Alert encoding bug:</strong> push notifications failed when a title contained non-Latin-1 characters. I fixed it by folding titles to ASCII before sending.</li>
+              <li><strong>Recovering from silent stops:</strong> a pipeline that stops without an error is worse than one that crashes, so I added a watchdog that restarts it automatically.</li>
+            </ul>
+          </section>
+
+          <section id="validation">
+            <h2><span class="n">06</span>Validation</h2>
+            <p>An initial 48-hour analysis of more than 5,600 readings showed:</p>
+            <ul>
+              <li>zero packet loss from sensor to database;</li>
+              <li>15 HVAC cycles detected automatically;</li>
+              <li>31 temperature and 67 humidity anomaly events flagged by the rolling z-score;</li>
+              <li>a door-closing signature visible in the data overnight.</li>
+            </ul>
+          </section>
+
+          <section id="status">
+            <h2><span class="n">07</span>Current status</h2>
+            <div class="split">
+              <div class="card">
+                <h4>In service</h4>
+                <ul>
+                  <li>Two closets monitored</li>
+                  <li>Authenticated MQTT</li>
+                  <li>Grafana dashboards and alerts</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Planned</h4>
+                <ul>
+                  <li>TLS on the MQTT broker</li>
+                  <li>Home Assistant integration</li>
+                  <li>Wall-mounted status displays</li>
+                </ul>
+              </div>
+            </div>
+            <p class="muted">The public repository documents the original SQLite and Streamlit version.</p>
+          </section>
+
+          <section id="lessons">
+            <h2><span class="n">08</span>Lessons learned</h2>
+            <ol>
+              <li><strong>Start simple, then upgrade.</strong> SQLite and Streamlit proved the idea. Prometheus and Grafana scaled it to more sensors.</li>
+              <li><strong>IoT needs network policy.</strong> Segmentation and topic ACLs mean a compromised sensor can do very little.</li>
+              <li><strong>The data reveals more than you expect.</strong> HVAC cycles and door activity were visible without any extra sensors.</li>
+            </ol>
+          </section>
+          <div class="next-prev">
+            <a href="/projects/mea.html">&larr; My Engagement Assistant</a>
+            <a href="/projects/creators-lab.html">Creators Lab &amp; Toolkit &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
+      <div class="footer-links">
+        <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

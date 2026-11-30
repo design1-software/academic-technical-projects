@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARIA / CHLOE · Case Study | BuiltWithPurpose</title>
+  <meta name="description" content="Case study: ARIA Training Labs, a ticket-based IT training environment on live infrastructure — physical Cisco gear, Proxmox, Active Directory, Linux, Wazuh SIEM and Zammad — reached through Cloudflare Tunnel and Apache Guacamole.">
+  <link rel="canonical" href="https://builtwithpurpose.dev/projects/aria-chloe.html">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="/bg.webm" type="video/webm">
+      <source src="/bg.mp4" type="video/mp4">
+    </video>
+    <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
+  </div>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/">BuiltWithPurpose<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#troubleshooting">Troubleshooting</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / ARIA / CHLOE</div>
+        <span class="eyebrow">Case study · IT infrastructure &amp; professional development</span>
+        <h1>ARIA / CHLOE</h1>
+        <p class="lede">ARIA Training Labs is a hands-on IT environment built on real, running infrastructure. I created it to give people moving into tech, especially from healthcare, a place to practice skills their IT degree programs don't teach: working tickets, troubleshooting live systems, and documenting evidence.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://ariatraininglabs.com" rel="noopener">Visit ariatraininglabs.com ↗</a><a class="btn btn-ghost" href="https://arialabcatalog.netlify.app" rel="noopener">Browse the lab catalog ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/aria-portfolio-example" rel="noopener">Example portfolio ↗</a></div>
+        <div class="meta-grid">
+          <div><div class="k">Role</div><div class="v">Designer, builder &amp; instructor</div></div>
+          <div><div class="k">Platform</div><div class="v">Cisco · Proxmox · AD · Wazuh</div></div>
+          <div><div class="k">Started</div><div class="v">2025</div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status live">Live · small cohort</span></div></div>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow">On this page</span>
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#architecture">Technical architecture</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#lessons">Lessons learned</a></li>
+          </ol>
+        </nav>
+        <article class="prose">
+          <section id="problem">
+            <h2><span class="n">01</span>The problem</h2>
+            <p>IT degree programs and certifications teach concepts, but entry-level jobs start with a ticket: a user is locked out, a VLAN is wrong, an alert fires. Career changers rarely get to practice that workflow on real systems before their first job, and simulators don't recreate the mess of a live environment.</p>
+            <p>I built ARIA to close that gap. Students get help desk tickets, troubleshoot infrastructure that is actually running, and have to prove their fix with evidence before an instructor closes the ticket.</p>
+          </section>
+
+          <section id="contribution">
+            <h2><span class="n">02</span>My contribution</h2>
+            <p>I designed the environment, built and configured the infrastructure, wrote the labs and the catalog, and review student work as the instructor. Many lab scenarios are adapted from incidents I've handled as an informal IT resource at work, with identifying details removed.</p>
+            <p><strong>ARIA</strong> is the platform and its first virtualization host. <strong>CHLOE</strong> is the second host, added in August 2026 to run the Windows lab workloads and an isolated security range.</p>
+          </section>
+
+          <section id="architecture">
+            <h2><span class="n">03</span>Technical architecture</h2>
+            <div class="stack">
+              <div class="layer"><span class="k">Student access</span><span class="v">Cloudflare Tunnel (cloudflared) with identity-gated sign-in → Apache Guacamole sessions scoped to each student's systems. No inbound ports on the lab network.</span></div>
+              <div class="layer"><span class="k">Workflow</span><span class="v">Zammad help desk ticket → investigation → evidence submission → AI Mentor feedback → instructor approval → ticket writeback</span></div>
+              <div class="layer"><span class="k">Lab systems</span><span class="v">Active Directory and Group Policy, Microsoft Entra MFA, file-server permissions, Debian Linux containers, EVE-NG Cisco topologies</span></div>
+              <div class="layer"><span class="k">Security</span><span class="v">Wazuh SIEM collecting Cisco syslog, Active Directory and Linux telemetry; isolated practice range</span></div>
+              <div class="layer"><span class="k">Hardware</span><span class="v">Two Proxmox VE hosts (ARIA and CHLOE) plus a physical Cisco C1111 router and Catalyst 3560CX switch</span></div>
+            </div>
+            <p>Labs are organized into six domains: help desk and ticketing, identity and IAM, networking and Cisco, Linux and system administration, security and SOC, and data analysis using public CMS data. Students progress through three levels in order, and skipping a level requires instructor approval.</p>
+          </section>
+
+          <section id="implementation">
+            <h2><span class="n">04</span>Implementation</h2>
+            <ul>
+              <li><strong>Real systems, named:</strong> every lab points to specific running systems rather than a simulation, for example an inherited Cisco topology with a wrong access VLAN that the student must find, fix and prove.</li>
+              <li><strong>Hybrid networking:</strong> physical Cisco hardware works alongside virtual EVE-NG topologies, so students configure both real IOS devices and simulated ones.</li>
+              <li><strong>Browser-only access:</strong> students reach their lab machines through Guacamole in a web browser over a Cloudflare Tunnel, so they don't need a VPN client and nothing is exposed to the internet.</li>
+              <li><strong>Separate identity domains:</strong> CHLOE runs its own Active Directory forest with no trust to the main lab domain, so a broken lab can't spill into the core environment.</li>
+              <li><strong>Isolated security range:</strong> deliberately vulnerable practice machines run on an internal-only network with no physical uplink. Telemetry leaves the range in one direction only, to the SIEM.</li>
+              <li><strong>Mentored, not automated:</strong> the AI Mentor checks submissions for before-and-after evidence and asks guiding questions instead of giving answers. A person reviews every submission before a ticket closes. There is no auto-pass.</li>
+            </ul>
+          </section>
+
+          <section id="challenges">
+            <h2><span class="n">05</span>Challenges</h2>
+            <ul>
+              <li><strong>Isolation that holds up:</strong> putting deliberately vulnerable systems on the same hardware as everything else meant I had to prove the range couldn't reach other networks, not just assume it.</li>
+              <li><strong>Keeping AI advisory:</strong> I designed the review pipeline so the AI can flag missing evidence but can never pass or fail a student.</li>
+              <li><strong>Scope versus capacity:</strong> the catalog grew faster than one instructor can review work. Seats are limited by review capacity, and labs are marked production-ready only once they have been tested.</li>
+            </ul>
+          </section>
+
+          <section id="validation">
+            <h2><span class="n">06</span>Validation</h2>
+            <ul>
+              <li>I tested range isolation directly: traffic from the security range to other networks fails, and ARP resolution across the boundary fails.</li>
+              <li>A small group of students uses the platform. They lab loosely rather than on a fixed schedule, through the same ticket and remote-access workflow described here.</li>
+              <li>The public <a href="https://arialabcatalog.netlify.app" rel="noopener">lab catalog</a> shows each lab's status, so it's clear which labs are production-ready and which are still in development.</li>
+              <li>A public, anonymized <a href="https://github.com/design1-software/aria-portfolio-example" rel="noopener">example portfolio</a> shows what finished student work looks like.</li>
+            </ul>
+          </section>
+
+          <section id="status">
+            <h2><span class="n">07</span>Current status</h2>
+            <div class="split">
+              <div class="card">
+                <h4>Implemented</h4>
+                <ul>
+                  <li>Two-host Proxmox environment with physical Cisco gear</li>
+                  <li>Labs across all six domains</li>
+                  <li>Zammad, Guacamole, Wazuh, AI Mentor</li>
+                  <li>Instructor-gated evidence review</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>In development / planned</h4>
+                <ul>
+                  <li>Offensive-security lab track</li>
+                  <li>Remaining catalog labs still in development</li>
+                  <li>Infrastructure-as-code for lab rebuilds</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="lessons">
+            <h2><span class="n">08</span>Lessons learned</h2>
+            <ol>
+              <li><strong>Teaching exposes gaps.</strong> Writing a lab someone else has to follow forced me to understand each system well enough to explain it.</li>
+              <li><strong>Isolation is a design decision.</strong> Separate forests, internal-only networks and one-way telemetry were easier to build in from the start than to add later.</li>
+              <li><strong>The ticket is part of the work.</strong> Clear documentation in the help desk system matters as much as the fix, at work and in the lab.</li>
+              <li><strong>Build for the user's reality.</strong> Browser-based access removed the setup steps that stopped students before they started.</li>
+            </ol>
+          </section>
+          <div class="next-prev">
+            <a href="/projects/pdgm-lookup.html">&larr; PDGM Lookup Tool</a>
+            <a href="/projects/home-network.html">Cisco network infrastructure &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
+      <div class="footer-links">
+        <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

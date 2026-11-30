@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creators Lab &amp; Toolkit · Case Study | BuiltWithPurpose</title>
+  <meta name="description" content="Case study: Creators Toolkit, a Next.js application deployed on Railway that runs AI writing, transcription, voice, music and video rendering in multi-step content pipelines, and its predecessor, Creators Lab.">
+  <link rel="canonical" href="https://builtwithpurpose.dev/projects/creators-lab.html">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="/bg.webm" type="video/webm">
+      <source src="/bg.mp4" type="video/mp4">
+    </video>
+    <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
+  </div>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/">BuiltWithPurpose<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#troubleshooting">Troubleshooting</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Creators Lab &amp; Toolkit</div>
+        <span class="eyebrow">Case study · Application development &amp; AI integration</span>
+        <h1>Creators Lab &amp; Toolkit</h1>
+        <p class="lede">Two related web applications for content creators. Creators Lab was an early multimodal studio prototype. Creators Toolkit is its focused, deployed successor: six tools that combine AI services with programmatic video rendering.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://creators-toolkit-production.up.railway.app" rel="noopener">Open Creators Toolkit ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/creators-toolkit" rel="noopener">Source on GitHub ↗</a></div>
+        <div class="meta-grid">
+          <div><div class="k">Role</div><div class="v">Sole developer</div></div>
+          <div><div class="k">Stack</div><div class="v">Next.js · React · TypeScript · Remotion</div></div>
+          <div><div class="k">Timeline</div><div class="v">Nov 2025 – May 2026</div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status live">Toolkit live</span></div></div>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow">On this page</span>
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#architecture">Technical architecture</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#lessons">Lessons learned</a></li>
+          </ol>
+        </nav>
+        <article class="prose">
+          <section id="problem">
+            <h2><span class="n">01</span>The problem</h2>
+            <p>Small creators repeat the same production chores: captioning a short clip, turning a quote into an animated graphic, rewriting one piece of content for several platforms, testing thumbnails. Each chore usually needs its own subscription tool. I wanted to build these workflows myself and learn how to chain AI services reliably.</p>
+          </section>
+
+          <section id="contribution">
+            <h2><span class="n">02</span>My contribution</h2>
+            <p>I designed and built both applications, including the front end, API routes, service integrations, video templates and deployment.</p>
+          </section>
+
+          <section id="architecture">
+            <h2><span class="n">03</span>Technical architecture</h2>
+            <div class="stack">
+              <div class="layer"><span class="k">Front end</span><span class="v">Next.js and React with TypeScript</span></div>
+              <div class="layer"><span class="k">Pipelines</span><span class="v">Server-side multi-step jobs with checkpoint and resume</span></div>
+              <div class="layer"><span class="k">AI services</span><span class="v">Language models for copy, speech-to-text transcription, text-to-speech, AI music and image generation</span></div>
+              <div class="layer"><span class="k">Rendering</span><span class="v">Remotion compositions and FFmpeg for video output</span></div>
+              <div class="layer"><span class="k">Hosting</span><span class="v">Docker container deployed on Railway</span></div>
+            </div>
+          </section>
+
+          <section id="implementation">
+            <h2><span class="n">04</span>Implementation</h2>
+            <p>The toolkit ships six tools:</p>
+            <ul>
+              <li>short-form video enhancement</li>
+              <li>animated quote videos</li>
+              <li>promo video generator</li>
+              <li>copywriting assistant</li>
+              <li>content repurposer</li>
+              <li>thumbnail A/B comparison</li>
+            </ul>
+            <p>The earlier <strong>Creators Lab</strong> prototype explored a broader studio: a React and Express app on Google Cloud Run with Supabase, live voice interaction, and several image and video generation engines. Its lessons shaped the narrower scope of the toolkit.</p>
+          </section>
+
+          <section id="challenges">
+            <h2><span class="n">05</span>Challenges</h2>
+            <ul>
+              <li><strong>Long-running jobs:</strong> video pipelines can fail halfway through. Adding checkpoint and resume meant a failed step no longer threw away completed work.</li>
+              <li><strong>Third-party failures:</strong> external generation APIs fail in inconsistent ways, so I surfaced their errors clearly to the user instead of letting jobs hang.</li>
+              <li><strong>Scope:</strong> the first prototype tried to do everything. Narrowing to six concrete tools is what made the second version shippable.</li>
+            </ul>
+          </section>
+
+          <section id="validation">
+            <h2><span class="n">06</span>Validation</h2>
+            <p>I tested the toolkit by hand, end to end, on the deployed instance. It doesn't have an automated test suite yet, which I note in the status below.</p>
+          </section>
+
+          <section id="status">
+            <h2><span class="n">07</span>Current status</h2>
+            <div class="split">
+              <div class="card">
+                <h4>Creators Toolkit</h4>
+                <ul>
+                  <li><span class="status live">Live</span> on Railway</li>
+                  <li>Six tools available</li>
+                  <li>Next step: automated tests</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Creators Lab</h4>
+                <ul>
+                  <li><span class="status archived">Archived prototype</span></li>
+                  <li>Not deployed; repository private</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="lessons">
+            <h2><span class="n">08</span>Lessons learned</h2>
+            <ol>
+              <li><strong>Narrow scope ships.</strong> Six focused tools did more than one sprawling studio.</li>
+              <li><strong>Assume external APIs will fail.</strong> Checkpoints, retries and clear error messages are features.</li>
+              <li><strong>Prototypes are for learning.</strong> Retiring the first version was the right decision.</li>
+            </ol>
+          </section>
+          <div class="next-prev">
+            <a href="/projects/closet-monitor.html">&larr; Closet Monitor</a>
+            <a href="/projects/study-suite.html">Certification Study Suite &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
+      <div class="footer-links">
+        <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
