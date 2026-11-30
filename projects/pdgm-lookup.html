@@ -4,21 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDGM Lookup Tool · Case Study | BuiltWithPurpose</title>
-  <meta name="description" content="Case study: a Flask-based home health referral and reimbursement toolkit that maps ICD-10 codes to Medicare PDGM groups using published CMS data, with deterministic validation and automated tests.">
+  <meta name="description" content="Case study: a Flask-based home health referral readiness and reimbursement toolkit that maps ICD-10 codes to Medicare PDGM groups using published CMS data, checks referrals against Medicare requirements, and is backed by automated tests.">
   <link rel="canonical" href="https://builtwithpurpose.dev/projects/pdgm-lookup.html">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -47,10 +48,10 @@
         <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / PDGM Lookup Tool</div>
         <span class="eyebrow">Case study · Applied healthcare technology</span>
         <h1>PDGM Lookup Tool</h1>
-        <p class="lede">A referral and reimbursement toolkit for Medicare home health intake. It checks whether a diagnosis can stand as a primary diagnosis under the Patient-Driven Groupings Model (PDGM) and estimates the payment range from CMS's published data.</p>
+        <p class="lede">A referral readiness and reimbursement toolkit for Medicare home health intake. It started as a replacement for a diagnosis lookup resource I lost access to. It grew into a tool that checks whether a referral has the diagnosis and documentation needed to start home health services.</p>
         <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://www.pdgmlookup.com" rel="noopener">Visit pdgmlookup.com ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/PDGM_LOOKUP_TOOL" rel="noopener">Source on GitHub ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/pdgm-analytics" rel="noopener">Analytics repo ↗</a></div>
         <div class="meta-grid">
-          <div><div class="k">Role</div><div class="v">Sole designer &amp; developer</div></div>
+          <div><div class="k">Role</div><div class="v">Product owner &amp; developer (AI-assisted)</div></div>
           <div><div class="k">Stack</div><div class="v">Python · Flask · PostgreSQL · Docker</div></div>
           <div><div class="k">Timeline</div><div class="v">March 2026 – present</div></div>
           <div><div class="k">Status</div><div class="v"><span class="status live">Live · active development</span></div></div>
@@ -74,46 +75,62 @@
         <article class="prose">
           <section id="problem">
             <h2><span class="n">01</span>The problem</h2>
-            <p>In home health intake, a referral arrives with one or more diagnoses, and someone has to decide quickly whether the episode can be admitted under Medicare's PDGM rules. Some ICD-10 codes are not accepted as a primary diagnosis. Others fall into clinical groups with documentation pitfalls. Expected reimbursement also depends on more than the diagnosis code.</p>
-            <p>Doing these checks by hand means cross-referencing large CMS spreadsheets while the referral clock is running. I built this tool to make the checks faster and repeatable in my own intake work.</p>
+            <p>The tool began when I lost access to a resource I relied on in home health intake for matching ICD-10 diagnosis codes to Medicare home health clinical groups. I needed a replacement, so I built one.</p>
+            <p>Classifying diagnoses turned out to be only part of the problem. Referrals often arrive without enough clinical documentation, or without a diagnosis that can support starting home health services. Each incomplete referral means back-and-forth between account representatives, referring providers and intake staff. That work matters more when an organization is focused on Medicare documentation integrity and reducing reimbursement risk.</p>
+            <p>So the lookup grew into a referral readiness and reimbursement toolkit. I use it in my own referral review, and to explain diagnosis and documentation gaps to account representatives in plain language.</p>
           </section>
 
           <section id="contribution">
             <h2><span class="n">02</span>My contribution</h2>
-            <p>I designed, built, tested and deployed the application myself, and I maintain its data sources. The domain knowledge comes from reviewing referrals for diagnosis, face-to-face documentation and Medicare requirements.</p>
+            <p>I identified the problem, defined the requirements from real intake workflows, chose the technologies, and directed and reviewed the implementation. I also handle testing, deployment and maintenance, and I keep the CMS data sources current. I built it with AI coding assistance; see <a href="/#approach">how I build</a>. The domain knowledge comes from my own work reviewing referrals for diagnosis, face-to-face documentation and Medicare requirements.</p>
           </section>
 
           <section id="architecture">
             <h2><span class="n">03</span>Technical architecture</h2>
             <div class="stack">
-              <div class="layer"><span class="k">Interface</span><span class="v">Server-rendered Flask views, JavaScript UI components, REST API endpoints</span></div>
-              <div class="flow">↓</div>
-              <div class="layer"><span class="k">Rules</span><span class="v">Deterministic primary-diagnosis eligibility checks, clinical grouping, HIPPS and payment calculation</span></div>
-              <div class="flow">↓</div>
-              <div class="layer"><span class="k">Reference data</span><span class="v">CMS ICD-10 → clinical group mapping, selected by claim date; CY2026 case-mix weights and wage index</span></div>
-              <div class="flow">↓</div>
+              <div class="layer"><span class="k">Interface</span><span class="v">Server-rendered Flask views, a phone-friendly referral checklist, JavaScript UI components and REST API endpoints</span></div>
+              <div class="layer"><span class="k">Rules</span><span class="v">Deterministic primary-diagnosis eligibility checks, referral readiness rules, clinical grouping, and HIPPS and payment calculation</span></div>
+              <div class="layer"><span class="k">AI features</span><span class="v">Phrase-to-code fallback with validation; discipline-specific documentation guidance; sample OASIS-E assessments (Anthropic Claude)</span></div>
+              <div class="layer"><span class="k">Reference data</span><span class="v">CMS ICD-10 → clinical group mapping, chosen by claim date; CY 2026 case-mix weights, wage index and rates read at runtime</span></div>
               <div class="layer"><span class="k">Platform</span><span class="v">SQLAlchemy on PostgreSQL (SQLite for development), Gunicorn, Docker, GitHub-connected Railway deployment, Sentry</span></div>
             </div>
-            <p>AI is used in one place: matching a free-text phrase like "CHF exacerbation" to candidate codes when the user doesn't know the exact code. The rules engine does every eligibility and payment calculation deterministically. The AI's output is a suggestion and never decides anything.</p>
+            <p>Eligibility, readiness and payment decisions are made by deterministic rules, never by AI. The AI features help people find a code or write documentation. Every AI suggestion for a code is checked against the CMS mapping before it is shown.</p>
           </section>
 
           <section id="implementation">
             <h2><span class="n">04</span>Implementation</h2>
+            <h3>Referral Readiness Check</h3>
+            <p>A phone-friendly checklist for account representatives that asks the question every home health referral must answer: <em>why home health, and why now?</em> It applies Medicare standards to every referral, whoever the payer is, and it uses no AI.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Check</th><th>What it looks for</th></tr></thead>
+                <tbody>
+                  <tr><td>Primary diagnosis</td><td>A code that can stand as the primary diagnosis for the planned start of care. Plain referral wording like "s/p left TKA" is matched to eligible codes for the user to choose from, and vague symptom wording is flagged with the follow-up question to ask</td></tr>
+                  <tr><td>Why now</td><td>A precipitating event, including whether a recent hospital or post-acute discharge makes the period institutional</td></tr>
+                  <tr><td>Face-to-face</td><td>An encounter in the required window, by an eligible practitioner, related to the primary reason for care, with guidance on where the diagnosis must appear in the note</td></tr>
+                  <tr><td>Homebound</td><td>Informational only, since the clinician confirms it at the start-of-care visit. It shows what the clinician will look for</td></tr>
+                  <tr><td>Skilled need</td><td>Skilled nursing, physical therapy or speech therapy. Occupational therapy, aide or social work alone cannot open a case</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Each check shows green, yellow or red. The page drafts a message the representative can send to the referral source listing exactly what's missing, and results can be shared for rep training. It stores nothing, and users are told not to enter patient identifiers. Intake still makes the final decision.</p>
+            <h3>Lookup, payment and documentation tools</h3>
             <ul>
-              <li><strong>Versioned code mapping:</strong> diagnosis lookups use the CMS mapping release that matches the claim's "from" date, and the data files are checksum-verified.</li>
-              <li><strong>Payment estimates:</strong> shows the range across all 36 functional and comorbidity combinations for a clinical group, or an exact HIPPS code when functional assessment items are entered.</li>
-              <li><strong>Wage index by CBSA:</strong> wage adjustments are keyed on CMS core-based statistical areas, not ZIP-code shortcuts.</li>
-              <li><strong>Referral readiness checks:</strong> flags codes that are not valid as a primary diagnosis and generates an incomplete provider-clarification template, following AHIMA/ACDIS query guidance, for a person to complete. The tool never sends anything.</li>
-              <li><strong>Supporting tools:</strong> a recertification date calculator with calendar export.</li>
+              <li><strong>Versioned code mapping:</strong> each lookup uses the CMS mapping release that matches the claim date, and the data files are checksum-verified.</li>
+              <li><strong>Actionable alerts:</strong> each diagnosis flag comes with a plain-language explanation and a next step.</li>
+              <li><strong>Payment estimates:</strong> shows the range across all 36 combinations for a clinical group, or an exact HIPPS code and payment when functional assessment items are provided. Wage adjustment uses CMS core-based statistical areas, not ZIP-code shortcuts.</li>
+              <li><strong>Provider clarification templates:</strong> builds an incomplete, open-ended query template following AHIMA/ACDIS guidance for staff to complete and review. It never suggests a replacement diagnosis and never sends anything.</li>
+              <li><strong>Documentation roadmap and sample OASIS:</strong> AI-generated, discipline-specific documentation guidance (RN, PT, OT, SLP, HHA) and sample OASIS-E assessments that use official CMS item numbers.</li>
+              <li><strong>Recertification calculator</strong> with calendar export.</li>
             </ul>
-            <div class="callout note"><p><strong>Out of scope (documented in the repo):</strong> outlier payments, partial-period adjustments, dNPWT and HHVBP adjustments. The tool gives estimates for intake decisions and is not a billing system.</p></div>
+            <div class="callout note"><p><strong>Out of scope:</strong> outlier payments, partial-period adjustments, dNPWT and HHVBP adjustments. The tool gives estimates to support intake decisions. It is not a billing or coding system and does not determine coverage.</p></div>
           </section>
 
           <section id="challenges">
             <h2><span class="n">05</span>Challenges</h2>
             <h3>Finding and replacing unverifiable payment data</h3>
-            <p>The hardest problem was data integrity. When I audited the original payment engine against primary CMS sources, it didn't hold up. Its case-mix multipliers were a dozen hand-entered values, while CMS publishes 432 HIPPS weights. The wage index used 18 hard-coded ZIP prefixes instead of 489 CMS areas. The base rate and labor share did not match the CY2026 final rule. A table labeled as CMS-sourced did not match CMS's values.</p>
-            <p>I rebuilt the payment layer to read the published CMS files directly and recorded where every constant comes from. I wrote the audit up publicly in a separate analytics repository, because presenting estimates that looked authoritative but weren't would be worse than presenting none.</p>
+            <p>The hardest problem was data integrity. When I audited the original payment engine against primary CMS sources, it didn't hold up. Its case-mix multipliers were a dozen hand-entered values, while CMS publishes 432 HIPPS weights. The wage index used 18 hard-coded ZIP prefixes instead of 489 CMS areas. The base rate and labor share didn't match the CY 2026 final rule.</p>
+            <p>I rebuilt the payment layer to read the published CMS files directly and recorded where every constant comes from. I documented the audit publicly in a separate analytics repository, because estimates that look authoritative but aren't are worse than no estimates.</p>
             <h3>Payment isn't knowable from a diagnosis alone</h3>
             <p>Early versions showed one dollar figure per diagnosis. That was misleading, because PDGM payment also depends on admission source, timing, functional score and comorbidities. The tool now shows a range unless the extra inputs are provided.</p>
           </section>
@@ -121,24 +138,28 @@
           <section id="validation">
             <h2><span class="n">06</span>Validation</h2>
             <ul>
-              <li><strong>Automated tests:</strong> the test runner reports 271 automated tests covering lookups, eligibility rules and payment calculations. AI calls are mocked, and CI runs the suite on every push and pull request.</li>
-              <li><strong>Source pinning:</strong> in the analytics repository, tests pin each payment constant to its CMS source, and CI fails if the regenerated outputs differ from the committed outputs by even one byte.</li>
-              <li><strong>Real-world use:</strong> I use the tool in my own intake workflow.</li>
+              <li><strong>Automated tests:</strong> the test runner reports 271 automated tests covering lookups, eligibility and readiness rules, and payment calculations. AI calls are mocked, and CI runs the suite on every push and pull request.</li>
+              <li><strong>Formula and grid checks:</strong> tests confirm that the payment grid is complete and the formulas match the final rule, so a partial data update fails loudly.</li>
+              <li><strong>Source pinning:</strong> in the analytics repository, tests pin each payment constant to its CMS source.</li>
+              <li><strong>Real-world use:</strong> I use the tool in my own referral review.</li>
             </ul>
           </section>
 
           <section id="status">
             <h2><span class="n">07</span>Current status</h2>
             <p><span class="status live">Live</span> at <a href="https://www.pdgmlookup.com" rel="noopener">pdgmlookup.com</a> and under active development.</p>
+            <div class="callout note">
+              <p><strong>Upcoming data update:</strong> the diagnosis mappings and payment rates currently cover claims with 2026 dates. Supporting claims from January 1, 2027 requires loading the CMS CY 2027 final rule files and mapping release. The refresh procedure is documented, and the test suite will catch an incomplete update.</p>
+            </div>
           </section>
 
           <section id="lessons">
             <h2><span class="n">08</span>Lessons learned</h2>
             <ol>
+              <li><strong>Solve the workflow, not just the lookup.</strong> The bigger value came from catching incomplete referrals early, not from classifying codes faster.</li>
               <li><strong>Trace every number to a source.</strong> If I can't point to where a constant came from, I shouldn't present it as fact.</li>
-              <li><strong>Keep parameters separate from code.</strong> Reading CMS files at runtime makes the annual rate update a data change, not a code rewrite.</li>
-              <li><strong>Let AI suggest and rules decide.</strong> Keeping the model out of the decision path makes the results explainable and testable.</li>
-              <li><strong>Build portfolio work on public or synthetic data.</strong> The analytics work uses CMS publications and a clearly labeled synthetic cohort, not organizational data.</li>
+              <li><strong>Keep parameters separate from code.</strong> Reading CMS files at runtime makes the annual rate update a data change, not a rewrite.</li>
+              <li><strong>Let AI assist and rules decide.</strong> Keeping AI out of the decision path makes results explainable and testable.</li>
             </ol>
           </section>
           <div class="next-prev">

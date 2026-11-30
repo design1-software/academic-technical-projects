@@ -11,14 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -80,7 +81,7 @@
 
           <section id="contribution">
             <h2><span class="n">02</span>My contribution</h2>
-            <p>I designed the environment, built and configured the infrastructure, wrote the labs and the catalog, and review student work as the instructor. Many lab scenarios are adapted from incidents I've handled as an informal IT resource at work, with identifying details removed.</p>
+            <p>I designed the environment, built and configured the infrastructure, wrote the labs and the catalog, and review student work as the instructor. Software components such as the AI Mentor were built with AI coding assistance; see <a href="/#approach">how I build</a>. Many lab scenarios are adapted from incidents I've handled as an informal IT resource at work, with identifying details removed.</p>
             <p><strong>ARIA</strong> is the platform and its first virtualization host. <strong>CHLOE</strong> is the second host, added in August 2026 to run the Windows lab workloads and an isolated security range.</p>
           </section>
 
@@ -131,7 +132,7 @@
             <h2><span class="n">07</span>Current status</h2>
             <div class="split">
               <div class="card">
-                <h4>Implemented</h4>
+                <h3 class="label">Implemented</h3>
                 <ul>
                   <li>Two-host Proxmox environment with physical Cisco gear</li>
                   <li>Labs across all six domains</li>
@@ -140,7 +141,7 @@
                 </ul>
               </div>
               <div class="card">
-                <h4>In development / planned</h4>
+                <h3 class="label">In development / planned</h3>
                 <ul>
                   <li>Offensive-security lab track</li>
                   <li>Remaining catalog labs still in development</li>

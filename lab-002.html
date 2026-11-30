@@ -10,14 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -133,10 +134,25 @@ sudo killall -HUP mDNSResponder</code></pre>
           </section>
 
           <section id="root-cause">
-            <h2><span class="n">04</span>Root cause</h2>
-            <p><strong>Primary:</strong> MagicDNS took over name resolution on the laptop by registering itself as the highest-priority resolver on the tunnel interface.</p>
-            <p><strong>Secondary:</strong> after the client was disabled, leftover interface and socket state stopped the laptop from creating new TCP connections. Only a reboot cleared it.</p>
-            <p><strong>Resolution:</strong> I rebooted the laptop and turned off Tailscale DNS acceptance before reconnecting.</p>
+            <h2><span class="n">04</span>Root cause: confirmed vs. suspected</h2>
+            <div class="split">
+              <div class="card">
+                <h3 class="label">Confirmed</h3>
+                <ul>
+                  <li><code>scutil --dns</code> showed Tailscale MagicDNS registered as the highest-priority resolver, ahead of the network's DNS server.</li>
+                  <li>TCP connections to raw IP addresses failed with the local error <code>EADDRNOTAVAIL</code> while ICMP succeeded.</li>
+                  <li>The wired server on the same VLAN and path was unaffected, which isolated the fault to the laptop.</li>
+                  <li>A full reboot restored all TCP connectivity, and disabling Tailscale DNS acceptance prevented a repeat.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="label">Suspected, not verified</h3>
+                <ul>
+                  <li><strong>Why</strong> TCP stayed broken after the client quit. My working explanation is leftover tunnel-interface, route or socket state. I didn't capture routing tables or socket state before rebooting, so the exact mechanism is unconfirmed.</li>
+                </ul>
+              </div>
+            </div>
+            <p><strong>Resolution:</strong> I rebooted the laptop and turned off Tailscale DNS acceptance before reconnecting. Next time I'd capture <code>netstat -rn</code> and <code>ifconfig</code> output before rebooting, to confirm the mechanism.</p>
           </section>
 
           <section id="impact">

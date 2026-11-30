@@ -10,14 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -123,13 +124,25 @@ ping 10.0.20.102 size 1400 df-bit   → 5/5 success</code></pre>
           </section>
 
           <section id="root-cause">
-            <h2><span class="n">03</span>Root cause</h2>
-            <p>There were two independent faults.</p>
-            <ol>
-              <li><strong>DNS filtering:</strong> the Pi-hole blocklists included service domains the devices depend on.</li>
-              <li><strong>Static addressing:</strong> the static configuration was valid at Layer 3, but the devices failed at the application layer without the parameters DHCP normally provides. My best explanation is a missing DHCP option, such as a search domain or IPv6-related setting. I did not confirm which one.</li>
-            </ol>
-            <p>Either fault alone would have produced the same symptom, so fixing one did not change anything until both were fixed.</p>
+            <h2><span class="n">03</span>Root cause: confirmed vs. suspected</h2>
+            <p>Two separate problems produced the same symptom, so fixing one did not change anything until both were fixed.</p>
+            <div class="split">
+              <div class="card">
+                <h3 class="label">Confirmed</h3>
+                <ul>
+                  <li>The Pi-hole query log showed vendor service domains being blocked, and allowing them stopped the blocks.</li>
+                  <li>Every failing device used a static address and every working device used DHCP.</li>
+                  <li>Switching the devices to DHCP restored service right away, and bindings were verified on the router.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 class="label">Suspected, not verified</h3>
+                <ul>
+                  <li><strong>Why</strong> static addressing failed. My best explanation is a missing DHCP option, such as a search domain or IPv6-related setting. I didn't capture DHCP traffic to confirm which one.</li>
+                  <li>Whether MSS clamping was ever needed. It was applied as a precaution and didn't change the symptom.</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <section id="topics">

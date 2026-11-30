@@ -4,21 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Engagement Assistant · Case Study | BuiltWithPurpose</title>
-  <meta name="description" content="Case study: MEA, a Meta-approved app that integrated the Meta Graph API with AI language and media services, video rendering and a cloud worker to manage content for three Facebook pages. Now retired.">
+  <meta name="description" content="Case study: MEA, a Meta-approved app that integrated the Meta Graph API with AI language and media services, video rendering and a cloud worker to manage content for three Facebook pages. Previously deployed; currently offline.">
   <link rel="canonical" href="https://builtwithpurpose.dev/projects/mea.html">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -49,10 +50,10 @@
         <h1>My Engagement Assistant</h1>
         <p class="lede">MEA was a content automation app approved through Meta's app review process for use with the Graph API. It managed three community Facebook pages: it generated copy with AI language models, rendered images and short videos, published on a schedule, and adjusted the content mix based on engagement data.</p>
         <div class="meta-grid">
-          <div><div class="k">Role</div><div class="v">Sole architect &amp; developer</div></div>
+          <div><div class="k">Role</div><div class="v">Architect &amp; developer (AI-assisted)</div></div>
           <div><div class="k">Stack</div><div class="v">Node.js · TypeScript · Python · Postgres</div></div>
           <div><div class="k">Active</div><div class="v">Late 2025 – mid 2026</div></div>
-          <div><div class="k">Status</div><div class="v"><span class="status archived">Retired</span></div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status archived">Offline</span></div></div>
         </div>
       </div>
 
@@ -78,7 +79,7 @@
 
           <section id="contribution">
             <h2><span class="n">02</span>My contribution</h2>
-            <p>I designed and built the system, registered and configured the Meta app, took it through Meta's app review, connected the external services, and ran it in production.</p>
+            <p>I designed and built the system, registered and configured the Meta app, took it through Meta's app review, connected the external services, and ran it in production. I built it with AI coding assistance; see <a href="/#approach">how I build</a>.</p>
           </section>
 
           <section id="architecture">
@@ -119,7 +120,7 @@
 
           <section id="status">
             <h2><span class="n">07</span>Current status</h2>
-            <p><span class="status archived">Retired</span> I took MEA offline to control operating costs. The source is kept private because it contains integration details for third-party accounts.</p>
+            <p><span class="status archived">Previously deployed · currently offline</span> I took MEA offline to control operating costs. The source is kept private because it contains integration details for third-party accounts.</p>
           </section>
 
           <section id="lessons">
@@ -128,7 +129,7 @@
               <li><strong>Budget is a requirement.</strong> Metered AI services need a cost model from day one, not after launch.</li>
               <li><strong>Operating costs more than building.</strong> Monitoring, alerting and recovery took more time than the features did.</li>
               <li><strong>AI output needs a gate.</strong> Automated scoring helped, but deciding what was good enough to publish shouldn't be fully automated.</li>
-              <li><strong>Retiring a system is part of the job.</strong> Shutting down scheduled jobs and integrations cleanly matters as much as launching them.</li>
+              <li><strong>Pausing cleanly is part of the job.</strong> Stopping scheduled jobs and integrations properly matters as much as launching them.</li>
             </ol>
           </section>
           <div class="next-prev">

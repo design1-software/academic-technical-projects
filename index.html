@@ -15,15 +15,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -114,7 +115,7 @@
           <li><a class="pindex-row reveal" href="/projects/mea.html">
             <div><h3>My Engagement Assistant</h3><span class="domain">Meta-approved app · AI automation</span></div>
             <p>A content automation app approved through Meta's app review. It combined the Graph API, AI services, video rendering and a scheduled cloud worker.</p>
-            <div class="end"><span class="status archived">Retired</span><span class="go">Case study →</span></div>
+            <div class="end"><span class="status archived">Offline</span><span class="go">Case study →</span></div>
           </a></li>
           <li><a class="pindex-row reveal" href="/projects/closet-monitor.html">
             <div><h3>Closet Monitor</h3><span class="domain">IoT · data pipelines</span></div>
@@ -150,6 +151,20 @@
             <li><span class="k">Looking for</span><span class="v">Entry-level or developmental roles in IT support, healthcare systems, application support, asset management and program analysis</span></li>
             <li><span class="k">Service</span><span class="v">U.S. Army · Dept. of Veterans Affairs · Dept. of Labor</span></li>
             <li><span class="k">Clinical</span><span class="v">Licensed practical nurse · intake · telehealth</span></li>
+          </ul>
+        </div>
+
+        <div class="approach reveal" id="approach">
+          <span class="eyebrow">How I build</span>
+          <div>
+            <h3>AI-assisted development, with my name on the outcome.</h3>
+            <p>I use AI coding assistants as part of how I learn and build software. My job is everything around the code: finding the business problem, defining requirements, choosing technologies, configuring infrastructure, judging implementation decisions, troubleshooting, testing, deploying, and keeping things running.</p>
+            <p>Building an application with AI assistance is not the same as having mastered every language and tool involved, and I don't claim it is. I deepen my understanding through hands-on implementation, documentation, validation and coursework. I'm glad to walk through any project's decisions in an interview.</p>
+          </div>
+          <ul class="approach-list">
+            <li><span class="k">I own</span><span class="v">Problem definition, requirements, architecture choices, testing, deployment, maintenance</span></li>
+            <li><span class="k">AI assists</span><span class="v">Drafting code, explaining unfamiliar libraries, suggesting fixes I then verify</span></li>
+            <li><span class="k">Proof</span><span class="v">Automated tests, CI, live deployments and documented trade-offs</span></li>
           </ul>
         </div>
       </div>
@@ -197,7 +212,7 @@
             <span class="id">LAB 001</span>
             <div>
               <h3>Streaming devices offline after a bridge-mode cutover</h3>
-              <p>Devices answered pings but couldn't load apps. Two stacked causes: DNS filtering and static addressing.</p>
+              <p>Devices answered pings but couldn't load apps. Confirmed factors were DNS filtering and static addressing. The exact DHCP dependency is noted as unverified.</p>
             </div>
             <div class="tags"><span class="tag">NAT</span><span class="tag">DNS</span><span class="tag">DHCP</span></div>
           </a>
@@ -266,7 +281,8 @@
               <ul class="points">
                 <li>Moved from medical supply operations into a supervisory role, then was selected for the Technical Career Field program.</li>
                 <li>Supported asset lifecycle management, procurement tracking, barcode inventory reconciliation and electronic records, working with Biomedical Engineering, Fiscal Service and clinical departments.</li>
-                <li>Used IFCAP, GIP, SEPG, EER, ECAT, LEAF and FORCE. Revised Supply Technician training and the supporting SOPs.</li>
+                <li>Used IFCAP, GIP, SEPG, EER, ECAT, LEAF and FORCE for operational requirements and reporting.</li>
+                <li>Assigned to revise Supply Technician training and the supporting SOPs through mentored practical instruction. My supervisor recognized me for leadership, customer assistance and technical aptitude.</li>
               </ul>
             </div>
             <span class="grade">GS-05 → 09</span>
@@ -312,6 +328,8 @@
             <ul class="cert-list">
               <li><span>Licensed Practical Nurse</span><span class="status live">Active</span></li>
               <li><span>CompTIA A+ · Network+ · Security+</span><span class="status progress">Preparing</span></li>
+              <li><span>LPI Linux Essentials</span><span class="status progress">Preparing</span></li>
+              <li><span>AWS Certified Cloud Practitioner</span><span class="status progress">Preparing</span></li>
               <li><span>Cisco CCNA</span><span class="status progress">Self-study</span></li>
             </ul>
           </div>

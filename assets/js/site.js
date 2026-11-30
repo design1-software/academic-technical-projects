@@ -52,6 +52,22 @@
       });
     }
 
+    // Ambient sphere video: only fetch it on wide screens, with motion allowed and
+    // data saver off. Everyone else gets the lightweight CSS orbs (no download).
+    var video = document.querySelector('video[data-ambient]');
+    if (video) {
+      var conn = navigator.connection || {};
+      var wantVideo = window.matchMedia &&
+        window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches &&
+        !conn.saveData;
+      if (wantVideo) {
+        video.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.getAttribute('data-src'); });
+        video.load();
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    }
+
     var targets = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
       targets.forEach(function (el) { el.classList.add('in'); });

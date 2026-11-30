@@ -14,15 +14,15 @@
   --sheet: #faf8f3;
   --ink: #0f1a2b;
   --ink-2: #3d4757;
-  --ink-3: #6f7684;
+  --ink-3: #596070;
   --rule: #d3ccbd;
   --rule-strong: #0f1a2b;
   --accent: #b23a1c;
   --accent-ink: #faf8f3;
   --accent-wash: rgba(178, 58, 28, 0.07);
   --ok: #27704a;
-  --warn: #a46104;
-  --idle: #7a7f89;
+  --warn: #8a5200;
+  --idle: #5d626c;
   --grid-line: rgba(15, 26, 43, 0.045);
   --nav-bg: rgba(243, 240, 232, 0.9);
 
@@ -43,7 +43,7 @@
     --sheet: #12161d;
     --ink: #ebe6db;
     --ink-2: #b4b0a6;
-    --ink-3: #807d76;
+    --ink-3: #938f87;
     --rule: #2a2f38;
     --rule-strong: #ebe6db;
     --accent: #e8794f;
@@ -63,7 +63,7 @@
   --sheet: #12161d;
   --ink: #ebe6db;
   --ink-2: #b4b0a6;
-  --ink-3: #807d76;
+  --ink-3: #938f87;
   --rule: #2a2f38;
   --rule-strong: #ebe6db;
   --accent: #e8794f;
@@ -589,3 +589,22 @@ body { position: relative; z-index: 0; }
   .record dt, .record dd { padding: 0.6rem 0.8rem; }
   .record-head span:last-child { display: none; }
 }
+
+/* ---------- How I build (about) ---------- */
+.approach {
+  display: grid; grid-template-columns: 13rem minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 2rem; row-gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--ink);
+}
+.approach > .eyebrow { padding-top: 0.4rem; }
+.approach h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.12; margin-bottom: 1rem; max-width: 22ch; }
+.approach p + p { margin-top: 0.9rem; }
+.approach-list { list-style: none; border-top: 1px solid var(--rule); align-self: start; }
+.approach-list li { padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+.approach-list .k { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; }
+.approach-list .v { font-size: 0.95rem; color: var(--ink); }
+@media (max-width: 1000px) { .approach { grid-template-columns: minmax(0, 1fr); } .approach > .eyebrow { padding: 0; } }
+/* Card labels that sit under an h2 use h3 for correct heading order, styled like small caps labels */
+h3.label { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.75rem; }
+/* Code blocks: keep them dark in dark mode instead of inverting to cream */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prose pre { background: #070a0e; color: var(--ink); border: 1px solid var(--rule); border-left: 3px solid var(--accent); } }
+:root[data-theme="dark"] .prose pre { background: #070a0e; color: var(--ink); border: 1px solid var(--rule); border-left: 3px solid var(--accent); }
