@@ -8,3 +8,8 @@
 _remotion/node_modules/
 _remotion/out/
 _remotion/.cache/
+
+# Local secrets / environment files
+.env
+.env.*
+!.env.example

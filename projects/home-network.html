@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cisco network infrastructure · Case Study | BuiltWithPurpose</title>
+  <meta name="description" content="Case study: a segmented, routed network built on a Cisco C1111 router and Catalyst 3560CX Layer 3 switch, with VLANs, ACLs, OSPF, HSRP and Layer 2 security features.">
+  <link rel="canonical" href="https://builtwithpurpose.dev/projects/home-network.html">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="/bg.webm" type="video/webm">
+      <source src="/bg.mp4" type="video/mp4">
+    </video>
+    <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
+  </div>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/">BuiltWithPurpose<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#troubleshooting">Troubleshooting</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Cisco network infrastructure</div>
+        <span class="eyebrow">Case study · Hands-on networking</span>
+        <h1>Cisco network infrastructure</h1>
+        <p class="lede">A routed, segmented network that I designed, cabled and configured on enterprise Cisco hardware. It carries everyday household traffic as well as the ARIA lab and IoT projects, so every change has real consequences.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="/lab-001.html" rel="noopener">Troubleshooting lab 001</a><a class="btn btn-ghost" href="/lab-002.html" rel="noopener">Troubleshooting lab 002</a></div>
+        <div class="meta-grid">
+          <div><div class="k">Role</div><div class="v">Designer &amp; administrator</div></div>
+          <div><div class="k">Hardware</div><div class="v">Cisco C1111 · Catalyst 3560CX</div></div>
+          <div><div class="k">Started</div><div class="v">2026</div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status live">In service</span></div></div>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow">On this page</span>
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#architecture">Technical architecture</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#lessons">Lessons learned</a></li>
+          </ol>
+        </nav>
+        <article class="prose">
+          <section id="problem">
+            <h2><span class="n">01</span>The problem</h2>
+            <p>Networking is hard to learn from simulators alone. Packet Tracer doesn't make you deal with an ISP gateway in bridge mode, a streaming box that won't accept a static address, or a VPN client that rewrites DNS. I wanted to practice CCNA-level skills on equipment I'd have to keep running for other people.</p>
+          </section>
+
+          <section id="contribution">
+            <h2><span class="n">02</span>My contribution</h2>
+            <p>I planned the addressing and segmentation, configured every device from the command line, migrated the household off the ISP's all-in-one gateway, and documented the incidents that came up along the way.</p>
+          </section>
+
+          <section id="architecture">
+            <h2><span class="n">03</span>Technical architecture</h2>
+            <div class="stack">
+              <div class="layer"><span class="k">Edge</span><span class="v">Cisco C1111-4PWB: NAT, DHCP, edge ACLs, OSPFv2; ISP gateway in bridge mode</span></div>
+              <div class="layer"><span class="k">Core</span><span class="v">Catalyst 3560CX Layer 3 switch: inter-VLAN routing (SVIs), HSRP, OSPF, spanning-tree root; dedicated point-to-point transit link to the edge</span></div>
+              <div class="layer"><span class="k">Access</span><span class="v">Managed PoE+ switches on 802.1Q trunks; UniFi access points broadcasting VLAN-tagged SSIDs</span></div>
+              <div class="layer"><span class="k">Services</span><span class="v">Pi-hole network DNS filtering, UPS-backed core equipment</span></div>
+            </div>
+            <p>Traffic is split into separate VLANs for servers, trusted personal devices, household devices, guests, management, lab workloads and two classes of IoT. ACLs enforce the boundaries. For example, general IoT devices get internet access only, and automation sensors can reach only the MQTT broker.</p>
+            <div class="callout note"><p>Addressing, hostnames and access paths are left off this page on purpose. Publishing internal network details is a security risk, even for a home lab.</p></div>
+          </section>
+
+          <section id="implementation">
+            <h2><span class="n">04</span>Implementation</h2>
+            <ul>
+              <li><strong>Routed core:</strong> the Layer 3 switch routes between VLANs and exchanges routes with the edge router over OSPF, so the edge router only handles internet-bound traffic.</li>
+              <li><strong>Layer 2 security:</strong> DHCP snooping, Dynamic ARP Inspection and IP Source Guard protect against rogue DHCP servers and address spoofing.</li>
+              <li><strong>Device hardening:</strong> Type 9 secrets, SSH version 2 only, and AAA for management access.</li>
+              <li><strong>No inbound exposure:</strong> no ports are forwarded from the internet. Remote administration uses a private mesh VPN.</li>
+              <li><strong>Wireless:</strong> each SSID is mapped to its own VLAN, so a guest or IoT device that joins Wi-Fi lands in the right segment automatically.</li>
+            </ul>
+          </section>
+
+          <section id="challenges">
+            <h2><span class="n">05</span>Challenges</h2>
+            <p>The two documented troubleshooting labs both came from this network:</p>
+            <ul>
+              <li><a href="/lab-001.html">Lab 001</a>: after the bridge-mode cutover, streaming devices could be pinged but couldn't load apps. The cause was two problems stacked together: DNS filtering and static addressing.</li>
+              <li><a href="/lab-002.html">Lab 002</a>: a mesh VPN client took over DNS and left a laptop unable to open any TCP connection. I isolated it to the host without changing the network.</li>
+            </ul>
+            <p>Another lesson from the migration: <code>switchport trunk allowed vlan</code> without the <code>add</code> keyword replaces the entire allowed list. I now treat trunk changes as change-controlled.</p>
+          </section>
+
+          <section id="validation">
+            <h2><span class="n">06</span>Validation</h2>
+            <ul>
+              <li>I tested segmentation from each VLAN, confirming permitted paths work and blocked paths fail.</li>
+              <li>I verified with show commands, including routing tables, OSPF neighbors, DHCP bindings, NAT translations and snooping tables.</li>
+              <li>Day-to-day operation for the household is the ongoing test.</li>
+            </ul>
+          </section>
+
+          <section id="status">
+            <h2><span class="n">07</span>Current status</h2>
+            <div class="split">
+              <div class="card">
+                <h4>In service</h4>
+                <ul>
+                  <li>Routed core with OSPF and HSRP</li>
+                  <li>VLAN segmentation and ACLs</li>
+                  <li>Layer 2 security features</li>
+                  <li>VLAN-mapped wireless</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Still to do</h4>
+                <ul>
+                  <li>EtherChannel between switches</li>
+                  <li>Centralized syslog for every device</li>
+                  <li>Post-migration configuration cleanup</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="lessons">
+            <h2><span class="n">08</span>Lessons learned</h2>
+            <ol>
+              <li><strong>Plan the change before making it.</strong> Every outage I caused came from a change I hadn't written down first.</li>
+              <li><strong>Segmentation pays off.</strong> Keeping IoT devices to the paths they need limits the damage when a device misbehaves.</li>
+              <li><strong>Document as you go.</strong> Writing up each incident is how the troubleshooting habits stuck.</li>
+            </ol>
+          </section>
+          <div class="next-prev">
+            <a href="/projects/aria-chloe.html">&larr; ARIA / CHLOE</a>
+            <a href="/projects/mea.html">My Engagement Assistant &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
+      <div class="footer-links">
+        <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

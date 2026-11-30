@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certification Study Suite · Case Study | BuiltWithPurpose</title>
+  <meta name="description" content="Case study: a suite of study applications built for the certifications and courses in a WGU B.S. Information Technology program — CompTIA A+, Network+, Linux Essentials, AWS Cloud Practitioner, SQL, information security and more.">
+  <link rel="canonical" href="https://builtwithpurpose.dev/projects/study-suite.html">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="/bg.webm" type="video/webm">
+      <source src="/bg.mp4" type="video/mp4">
+    </video>
+    <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
+  </div>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/">BuiltWithPurpose<span class="dot">.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#troubleshooting">Troubleshooting</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="crumbs"><a href="/">Home</a> / <a href="/#projects">Projects</a> / Certification Study Suite</div>
+        <span class="eyebrow">Case study · Educational software &amp; continuous learning</span>
+        <h1>Certification Study Suite</h1>
+        <p class="lede">For many of the certifications and courses in my WGU degree program, I built a dedicated study app. There are about a dozen in all, live on Netlify. Building the tool for a subject has turned out to be one of the best ways for me to learn it.</p>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://networkplus-studyguide.netlify.app" rel="noopener">Network+ Sprint ↗</a><a class="btn btn-ghost" href="https://wgud427.netlify.app" rel="noopener">D427 SQL Practice ↗</a></div>
+        <div class="meta-grid">
+          <div><div class="k">Role</div><div class="v">Sole developer</div></div>
+          <div><div class="k">Stack</div><div class="v">JavaScript · React · Netlify</div></div>
+          <div><div class="k">Timeline</div><div class="v">2026 – present</div></div>
+          <div><div class="k">Status</div><div class="v"><span class="status live">Live</span></div></div>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow">On this page</span>
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#architecture">The suite</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#lessons">Lessons learned</a></li>
+          </ol>
+        </nav>
+        <article class="prose">
+          <section id="problem">
+            <h2><span class="n">01</span>The problem</h2>
+            <p>Generic flashcard decks and question banks don't follow a specific exam's objectives, and I learn faster by doing than by rereading. So for each certification or course, I built a study tool organized around that exam's domains.</p>
+          </section>
+
+          <section id="contribution">
+            <h2><span class="n">02</span>My contribution</h2>
+            <p>I designed and built each app, wrote or curated the study content against the official objectives, and deployed it.</p>
+          </section>
+
+          <section id="architecture">
+            <h2><span class="n">03</span>The suite</h2>
+            <h3>Certification sprints</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>App</th><th>Exam</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="https://apluscore1.netlify.app" rel="noopener">A+ Sprint: Core 1</a></td><td>CompTIA A+ 220-1201</td></tr>
+                  <tr><td><a href="https://apluscore2.netlify.app" rel="noopener">A+ Sprint: Core 2</a></td><td>CompTIA A+ 220-1202</td></tr>
+                  <tr><td><a href="https://networkplus-studyguide.netlify.app" rel="noopener">Network+ Sprint</a></td><td>CompTIA Network+ N10-009</td></tr>
+                  <tr><td><a href="https://linux-essentials-cert.netlify.app" rel="noopener">Linux Essentials Sprint</a></td><td>LPI Linux Essentials (010-160 / 010-200)</td></tr>
+                  <tr><td><a href="https://awscloudcert.netlify.app" rel="noopener">AWS Sprint</a></td><td>AWS Certified Cloud Practitioner CLF-C02</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Course study tools</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>App</th><th>Course</th><th>Format</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="https://wgud427.netlify.app" rel="noopener">D427 SQL Practice</a></td><td>Data management</td><td>Timed drills, write-the-SQL exercises against live data, fill-in-the-blank, a sandbox and a 14-day plan</td></tr>
+                  <tr><td><a href="https://d685promptengineering.netlify.app" rel="noopener">D685 Study Studio</a></td><td>Prompt engineering</td><td>Flashcards, quizzes, a study guide and progress tracking</td></tr>
+                  <tr><td><a href="https://wgud827.netlify.app" rel="noopener">D827 Flashcards</a></td><td>Fundamentals of information security</td><td>Spaced repetition using a five-box Leitner system</td></tr>
+                  <tr><td><a href="https://wgu-network-foundations.netlify.app" rel="noopener">OSI Model Interactive</a></td><td>Network foundations</td><td>Clickable layer explorer with analogies and a quick quiz</td></tr>
+                  <tr><td><a href="https://wgu-c949.netlify.app" rel="noopener">DSA Daily</a></td><td>Data structures &amp; algorithms</td><td>17 modules with XP, streaks and a leaderboard</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="implementation">
+            <h2><span class="n">04</span>Implementation</h2>
+            <ul>
+              <li><strong>Organized by objectives:</strong> each sprint follows the published exam domains, so progress maps directly to what will be tested.</li>
+              <li><strong>Spaced repetition:</strong> missed questions come back sooner, and cards move between boxes based on recall.</li>
+              <li><strong>Learn by doing:</strong> the SQL tool runs the queries I write against real data and explains every answer, right or wrong.</li>
+              <li><strong>Secrets stay server-side:</strong> where an app uses a third-party service, the token sits behind a serverless function and never ships to the browser.</li>
+              <li><strong>Honest framing:</strong> the apps state that they are independent materials, not affiliated with the certification bodies, and that practice scores are not a certification decision.</li>
+            </ul>
+          </section>
+
+          <section id="challenges">
+            <h2><span class="n">05</span>Challenges</h2>
+            <ul>
+              <li><strong>Accuracy:</strong> study material is only useful if it's correct, which means checking it against the official objectives and sources.</li>
+              <li><strong>Academic integrity:</strong> these tools are for learning the material. They don't complete graded coursework or reproduce exam content.</li>
+              <li><strong>Reuse:</strong> after a few apps, I settled on a repeatable format so each new subject became a content task rather than a rebuild.</li>
+            </ul>
+          </section>
+
+          <section id="validation">
+            <h2><span class="n">06</span>Validation</h2>
+            <p>I use the apps for my own exam preparation and coursework. They are small, single-purpose tools without automated test suites.</p>
+          </section>
+
+          <section id="status">
+            <h2><span class="n">07</span>Current status</h2>
+            <p><span class="status live">Live</span> All of the apps listed above are deployed on Netlify. I add new ones as I reach new courses.</p>
+          </section>
+
+          <section id="lessons">
+            <h2><span class="n">08</span>Lessons learned</h2>
+            <ol>
+              <li><strong>Building is studying.</strong> Writing a good question forces you to understand the answer.</li>
+              <li><strong>Templates speed things up.</strong> A consistent format turned a dozen apps into a manageable project.</li>
+              <li><strong>Small tools are fine.</strong> Not every project needs to be a platform.</li>
+            </ol>
+          </section>
+          <div class="next-prev">
+            <a href="/projects/creators-lab.html">&larr; Creators Lab &amp; Toolkit</a>
+            <a href="/projects/pdgm-lookup.html">PDGM Lookup Tool &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
+      <div class="footer-links">
+        <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
