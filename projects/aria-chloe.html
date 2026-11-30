@@ -51,7 +51,7 @@
         <p class="lede">ARIA Training Labs is a hands-on IT environment built on real, running infrastructure. I created it to give people moving into tech, especially from healthcare, a place to practice skills their IT degree programs don't teach: working tickets, troubleshooting live systems, and documenting evidence.</p>
         <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://ariatraininglabs.com" rel="noopener">Visit ariatraininglabs.com ↗</a><a class="btn btn-ghost" href="https://arialabcatalog.netlify.app" rel="noopener">Browse the lab catalog ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/aria-portfolio-example" rel="noopener">Example portfolio ↗</a></div>
         <div class="meta-grid">
-          <div><div class="k">Role</div><div class="v">Designer, builder &amp; instructor</div></div>
+          <div><div class="k">Role</div><div class="v">Hardware builder, designer &amp; instructor</div></div>
           <div><div class="k">Platform</div><div class="v">Cisco · Proxmox · AD · Wazuh</div></div>
           <div><div class="k">Started</div><div class="v">2025</div></div>
           <div><div class="k">Status</div><div class="v"><span class="status live">Live · small cohort</span></div></div>
@@ -81,7 +81,7 @@
 
           <section id="contribution">
             <h2><span class="n">02</span>My contribution</h2>
-            <p>I designed the environment, built and configured the infrastructure, wrote the labs and the catalog, and review student work as the instructor. Software components such as the AI Mentor were built with AI coding assistance; see <a href="/#approach">how I build</a>. Many lab scenarios are adapted from incidents I've handled as an informal IT resource at work, with identifying details removed.</p>
+            <p>I built both physical servers from scratch: I chose the components, assembled the hardware, installed Proxmox, and configured the virtualization, storage and networking. I also designed the environment, wrote the labs and the catalog, and review student work as the instructor. Software components such as the AI Mentor were built with AI coding assistance; see <a href="/#approach">how I build</a>. Many lab scenarios are adapted from incidents I've handled as an informal IT resource at work, with identifying details removed.</p>
             <p><strong>ARIA</strong> is the platform and its first virtualization host. <strong>CHLOE</strong> is the second host, added in August 2026 to run the Windows lab workloads and an isolated security range.</p>
           </section>
 
@@ -92,7 +92,7 @@
               <div class="layer"><span class="k">Workflow</span><span class="v">Zammad help desk ticket → investigation → evidence submission → AI Mentor feedback → instructor approval → ticket writeback</span></div>
               <div class="layer"><span class="k">Lab systems</span><span class="v">Active Directory and Group Policy, Microsoft Entra MFA, file-server permissions, Debian Linux containers, EVE-NG Cisco topologies</span></div>
               <div class="layer"><span class="k">Security</span><span class="v">Wazuh SIEM collecting Cisco syslog, Active Directory and Linux telemetry; isolated practice range</span></div>
-              <div class="layer"><span class="k">Hardware</span><span class="v">Two Proxmox VE hosts (ARIA and CHLOE) plus a physical Cisco C1111 router and Catalyst 3560CX switch</span></div>
+              <div class="layer"><span class="k">Hardware</span><span class="v">Two servers I built from components and run Proxmox VE on: ARIA (AMD Ryzen 9 7900X, 64 GB RAM) and CHLOE (AMD Ryzen 9 5900XT, 128 GB RAM). Plus a physical Cisco C1111 router and Catalyst 3560CX switch</span></div>
             </div>
             <p>Labs are organized into six domains: help desk and ticketing, identity and IAM, networking and Cisco, Linux and system administration, security and SOC, and data analysis using public CMS data. Students progress through three levels in order, and skipping a level requires instructor approval.</p>
           </section>
@@ -134,7 +134,7 @@
               <div class="card">
                 <h3 class="label">Implemented</h3>
                 <ul>
-                  <li>Two-host Proxmox environment with physical Cisco gear</li>
+                  <li>Two self-built Proxmox servers with physical Cisco gear</li>
                   <li>Labs across all six domains</li>
                   <li>Zammad, Guacamole, Wazuh, AI Mentor</li>
                   <li>Instructor-gated evidence review</li>
@@ -154,6 +154,7 @@
           <section id="lessons">
             <h2><span class="n">08</span>Lessons learned</h2>
             <ol>
+              <li><strong>Building the hardware teaches the stack.</strong> Assembling the servers myself meant understanding the platform from the hardware up, not just the virtual machines on top.</li>
               <li><strong>Teaching exposes gaps.</strong> Writing a lab someone else has to follow forced me to understand each system well enough to explain it.</li>
               <li><strong>Isolation is a design decision.</strong> Separate forests, internal-only networks and one-way telemetry were easier to build in from the start than to add later.</li>
               <li><strong>The ticket is part of the work.</strong> Clear documentation in the help desk system matters as much as the fix, at work and in the lab.</li>
