@@ -11,14 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata">
-      <source src="/bg.webm" type="video/webm">
-      <source src="/bg.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" data-ambient>
+      <source data-src="/bg.webm" type="video/webm">
+      <source data-src="/bg.mp4" type="video/mp4">
     </video>
     <div class="ambient-orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="o4"></span><span class="o5"></span></div>
   </div>
@@ -50,7 +51,7 @@
         <p class="lede">Two related web applications for content creators. Creators Lab was an early multimodal studio prototype. Creators Toolkit is its focused, deployed successor: six tools that combine AI services with programmatic video rendering.</p>
         <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" href="https://creators-toolkit-production.up.railway.app" rel="noopener">Open Creators Toolkit ↗</a><a class="btn btn-ghost" href="https://github.com/design1-software/creators-toolkit" rel="noopener">Source on GitHub ↗</a></div>
         <div class="meta-grid">
-          <div><div class="k">Role</div><div class="v">Sole developer</div></div>
+          <div><div class="k">Role</div><div class="v">Developer (AI-assisted)</div></div>
           <div><div class="k">Stack</div><div class="v">Next.js · React · TypeScript · Remotion</div></div>
           <div><div class="k">Timeline</div><div class="v">Nov 2025 – May 2026</div></div>
           <div><div class="k">Status</div><div class="v"><span class="status live">Toolkit live</span></div></div>
@@ -79,7 +80,7 @@
 
           <section id="contribution">
             <h2><span class="n">02</span>My contribution</h2>
-            <p>I designed and built both applications, including the front end, API routes, service integrations, video templates and deployment.</p>
+            <p>I designed and built both applications, including the front end, API routes, service integrations, video templates and deployment. I built both with AI coding assistance; see <a href="/#approach">how I build</a>.</p>
           </section>
 
           <section id="architecture">
@@ -125,7 +126,7 @@
             <h2><span class="n">07</span>Current status</h2>
             <div class="split">
               <div class="card">
-                <h4>Creators Toolkit</h4>
+                <h3 class="label">Creators Toolkit</h3>
                 <ul>
                   <li><span class="status live">Live</span> on Railway</li>
                   <li>Six tools available</li>
@@ -133,7 +134,7 @@
                 </ul>
               </div>
               <div class="card">
-                <h4>Creators Lab</h4>
+                <h3 class="label">Creators Lab</h3>
                 <ul>
                   <li><span class="status archived">Archived prototype</span></li>
                   <li>Not deployed; repository private</li>
@@ -164,7 +165,7 @@
       <p>© 2026 Julius L. Moore · BuiltWithPurpose.dev</p>
       <div class="footer-links">
         <a href="https://github.com/design1-software" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/julius-moore" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/julius-moore-18519b16a/" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </footer>
